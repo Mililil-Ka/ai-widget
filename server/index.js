@@ -75,10 +75,13 @@ app.post('/api/chat', async (req, res) => {
   try {
     const stream = await openai.chat.completions.create({
       model: 'openai/gpt-5-mini',
-      messages: messages.map((m) => ({
-        role: m.role,
-        content: m.content,
-      })),
+      messages: [
+        { role: 'system', content: systemPrompt },
+        ...messages.map((m) => ({
+          role: m.role,
+          content: m.content,
+        })),
+      ],
       stream: true,
     });
 
